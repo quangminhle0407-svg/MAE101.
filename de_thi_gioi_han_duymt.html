@@ -1,0 +1,1711 @@
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Đề thi trắc nghiệm: GIỚI HẠN - Phương pháp DUYMT</title>
+    
+    <!-- MathJax để hiển thị công thức toán -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async=""></script>
+    
+    <style>body { margin: 0; }</style><style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a2b4e, #1e3a5f);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .header h1 small {
+            font-size: 0.9rem;
+            color: #c3dafe;
+        }
+
+        .header .subtitle {
+            font-style: italic;
+            color: #bee3f8;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .score-panel {
+            background: #edf2f7;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .score-box {
+            background: #2d3748;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .score-box span {
+            color: #fbbf24;
+            font-size: 1.4rem;
+        }
+
+        .reset-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.02);
+            background: #c53030;
+        }
+
+        .download-btn {
+            background: #38a169;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            background: #2f855a;
+        }
+
+        .questions-area {
+            padding: 25px 30px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .question-card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            transition: all 0.2s;
+        }
+
+        .question-card.correct {
+            border-left-color: #38a169;
+            background: #f0fff4;
+        }
+
+        .question-card.wrong {
+            border-left-color: #e53e3e;
+            background: #fff5f5;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #edf2f7;
+            border-color: #a0aec0;
+        }
+
+        .option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-feedback {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #38a169;
+        }
+
+        .feedback.wrong-feedback {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .feedback .answer {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .feedback .explanation {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        .feedback .tip {
+            margin-top: 8px;
+            background: #fefcbf;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #744210;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .badge-easy {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-medium {
+            background: #feebc8;
+            color: #7b341e;
+        }
+
+        .badge-hard {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .badge-theory {
+            background: #e9d8fd;
+            color: #44337a;
+        }
+
+        .footer {
+            background: #edf2f7;
+            padding: 15px 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #4a5568;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 640px) {
+            .questions-area {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .score-panel {
+                flex-direction: column;
+            }
+        }
+    </style>
+<style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-CHTML-styles">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ {
+  font-family: MJXZERO;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ {
+  font-family: MJXTEX;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ {
+  font-family: MJXTEX-B;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ {
+  font-family: MJXTEX-I;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ {
+  font-family: MJXTEX-MI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ {
+  font-family: MJXTEX-BI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ {
+  font-family: MJXTEX-S1;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ {
+  font-family: MJXTEX-S2;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ {
+  font-family: MJXTEX-S3;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ {
+  font-family: MJXTEX-S4;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ {
+  font-family: MJXTEX-A;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ {
+  font-family: MJXTEX-C;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ {
+  font-family: MJXTEX-CB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ {
+  font-family: MJXTEX-FR;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ {
+  font-family: MJXTEX-FRB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ {
+  font-family: MJXTEX-SS;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ {
+  font-family: MJXTEX-SSB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ {
+  font-family: MJXTEX-SSI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ {
+  font-family: MJXTEX-SC;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ {
+  font-family: MJXTEX-T;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ {
+  font-family: MJXTEX-V;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ {
+  font-family: MJXTEX-VB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff") format("woff");
+}
+</style></head>
+<body>
+<div class="container" id="examContainer">
+    <div class="header">
+        <h1>📐 GIỚI HẠN <small>– Cánh cửa vào Vi phân</small></h1>
+        <div class="subtitle">“Giới hạn không phải đích đến, mà là cách ta tiến gần vô tận.” — Dr.rer.nat Duymt</div>
+    </div>
+    
+    <div class="score-panel">
+        <div class="score-box">🎯 Điểm số: <span id="scoreValue">2</span> / <span id="totalQuestions">20</span></div>
+        <div>
+            <button class="reset-btn" id="resetBtn">⟳ Làm lại bài thi</button>
+            <button class="download-btn" id="downloadBtn">💾 Tải file HTML về máy</button>
+        </div>
+    </div>
+    
+    <div class="questions-area" id="questionsArea"><div class="question-card wrong">
+                <div class="question-text">
+                    <span class="badge badge-theory">📖 Lý thuyết DUYMT</span>
+                    <strong>Câu 1:</strong> Theo triết lý DUYMT, bản chất của giới hạn là gì?
+                </div>
+                <div class="options" data-qidx="0">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q0" value="0" id="q0_0">
+                        <label for="q0_0"><strong>A.</strong> (Một giá trị đạt được chính xác khi (x = a))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q0" value="1" id="q0_1">
+                        <label for="q0_1"><strong>B.</strong> (Một quá trình tiến gần vô tận, không cần chạm đích)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q0" value="2" id="q0_2">
+                        <label for="q0_2"><strong>C.</strong> (Một phép tính số học thông thường)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q0" value="3" id="q0_3">
+                        <label for="q0_3"><strong>D.</strong> (Một công thức cần học thuộc lòng)</label>
+                    </div>
+                </div><div class="feedback show" id="fb0">
+            <div class="feedback wrong-feedback show">
+                <div class="answer">
+                    ❌ Sai!<br>
+                    <strong>Đáp án đúng:</strong> B. Một quá trình tiến gần vô tận, không cần chạm đích
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Giới hạn mô tả hành vi tiệm cận: càng gần a, càng gần L, nhưng không bao giờ cần bằng a. Đó là điều công thức ( lim_{x	o a} f(x)=L ) đang che giấu.
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Hãy nhớ ẩn dụ 'chân trời' - càng chạy càng gần nhưng không bao giờ chạm tới.
+                </div>
+            </div>
+        </div></div><div class="question-card wrong">
+                <div class="question-text">
+                    <span class="badge badge-theory">📖 Lý thuyết DUYMT</span>
+                    <strong>Câu 2:</strong> Theo bài giảng, deconstruction (tái tạo kiến thức từ gốc) giới hạn xuất phát từ bài toán thực tế nào?
+                </div>
+                <div class="options" data-qidx="1">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q1" value="0" id="q1_0">
+                        <label for="q1_0"><strong>A.</strong> (Giải phương trình bậc hai)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q1" value="1" id="q1_1">
+                        <label for="q1_1"><strong>B.</strong> (Vận tốc tức thời và diện tích dưới đường cong)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q1" value="2" id="q1_2">
+                        <label for="q1_2"><strong>C.</strong> (Đạo hàm của hàm số mũ)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q1" value="3" id="q1_3">
+                        <label for="q1_3"><strong>D.</strong> (Tích phân từng phần)</label>
+                    </div>
+                </div><div class="feedback show" id="fb1">
+            <div class="feedback wrong-feedback show">
+                <div class="answer">
+                    ❌ Sai!<br>
+                    <strong>Đáp án đúng:</strong> B. Vận tốc tức thời và diện tích dưới đường cong
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Deconstruction giới hạn bắt nguồn từ bài toán tìm vận tốc tức thời (( lim_{Delta t	o 0} )) và bài toán tính diện tích dưới đường cong (( lim_{n	oinfty} )).
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Liên tưởng 'xe chạy' (vận tốc) và 'cắt lát mỏng' (diện tích) là thấy ngay nguồn gốc giới hạn.
+                </div>
+            </div>
+        </div></div><div class="question-card wrong">
+                <div class="question-text">
+                    <span class="badge badge-theory">📖 Lý thuyết DUYMT</span>
+                    <strong>Câu 3:</strong> Thầy Duymt dùng ẩn dụ nào để giải thích giới hạn cho trẻ 5 tuổi?
+                </div>
+                <div class="options" data-qidx="2">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q2" value="0" id="q2_0">
+                        <label for="q2_0"><strong>A.</strong> (Lãi suất ngân hàng)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q2" value="1" id="q2_1">
+                        <label for="q2_1"><strong>B.</strong> (Chạy về phía chân trời)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q2" value="2" id="q2_2">
+                        <label for="q2_2"><strong>C.</strong> (Đổ nước vào bình)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q2" value="3" id="q2_3">
+                        <label for="q2_3"><strong>D.</strong> (Leo núi)</label>
+                    </div>
+                </div><div class="feedback show" id="fb2">
+            <div class="feedback wrong-feedback show">
+                <div class="answer">
+                    ❌ Sai!<br>
+                    <strong>Đáp án đúng:</strong> B. Chạy về phía chân trời
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Ẩn dụ 'chạy về phía chân trời' – càng chạy càng gần nhưng không bao giờ chạm tới – giúp hình dung bản chất tiệm cận của giới hạn.
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Chân trời là giới hạn, bước chân là biến số tiến dần.
+                </div>
+            </div>
+        </div></div><div class="question-card correct">
+                <div class="question-text">
+                    <span class="badge badge-theory">📖 Lý thuyết DUYMT</span>
+                    <strong>Câu 4:</strong> Theo phương pháp DUYMT, 'Harnessing AI' trong dạy giới hạn có nghĩa là gì?
+                </div>
+                <div class="options" data-qidx="3">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q3" value="0" id="q3_0">
+                        <label for="q3_0"><strong>A.</strong> (Để AI tự do viết bài giảng)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q3" value="1" id="q3_1">
+                        <label for="q3_1"><strong>B.</strong> (Dùng AI để giải bài tập thay học sinh)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q3" value="2" id="q3_2">
+                        <label for="q3_2"><strong>C.</strong> (Ghì cương AI, định dạng đầu ra, giữ đúng triết lý 'tiệm cận')</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q3" value="3" id="q3_3">
+                        <label for="q3_3"><strong>D.</strong> (Tắt AI và dạy theo cách truyền thống)</label>
+                    </div>
+                </div><div class="feedback show" id="fb3">
+            <div class="feedback correct-feedback show">
+                <div class="answer">
+                    ✅ Đúng!<br>
+                    <strong>Đáp án đúng:</strong> C. Ghì cương AI, định dạng đầu ra, giữ đúng triết lý 'tiệm cận'
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Harnessing = ghì cương con ngựa AI, điều khiển nó đi đúng hướng sư phạm, không để nó 'ngáo' hay lạc lối.
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Nhớ hình ảnh 'AI như ngựa Xích Thố – phi nhanh nhưng phải biết ghì cương'.
+                </div>
+            </div>
+        </div></div><div class="question-card correct">
+                <div class="question-text">
+                    <span class="badge badge-theory">📖 Lý thuyết DUYMT</span>
+                    <strong>Câu 5:</strong> Câu thần chú cho cấu trúc giới hạn trong bài giảng là gì?
+                </div>
+                <div class="options" data-qidx="4">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q4" value="0" id="q4_0">
+                        <label for="q4_0"><strong>A.</strong> (Đạo hàm xóa quá khứ, nguyên hàm thêm C)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q4" value="1" id="q4_1">
+                        <label for="q4_1"><strong>B.</strong> (Càng gần a, càng gần L – Không cần a vẫn biết đường về đích)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q4" value="2" id="q4_2">
+                        <label for="q4_2"><strong>C.</strong> (Tích phân là tổng của vô số phần tử vô cùng bé)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q4" value="3" id="q4_3">
+                        <label for="q4_3"><strong>D.</strong> (Số e là giới hạn của (1+1/n)^n)</label>
+                    </div>
+                </div><div class="feedback show" id="fb4">
+            <div class="feedback correct-feedback show">
+                <div class="answer">
+                    ✅ Đúng!<br>
+                    <strong>Đáp án đúng:</strong> B. Càng gần a, càng gần L – Không cần a vẫn biết đường về đích
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Câu thần chú tóm gọn bản chất: quá trình tiến gần, không cần chạm đích vẫn hiểu được đích.
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Học thuộc câu này là nắm được linh hồn của giới hạn.
+                </div>
+            </div>
+        </div></div><div class="question-card wrong">
+                <div class="question-text">
+                    <span class="badge badge-easy">⭐ Dễ</span>
+                    <strong>Câu 6:</strong> Tính (lim_{x 	o 2} (3x - 1))
+                </div>
+                <div class="options" data-qidx="5">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q5" value="0" id="q5_0">
+                        <label for="q5_0"><strong>A.</strong> (3)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q5" value="1" id="q5_1">
+                        <label for="q5_1"><strong>B.</strong> (4)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q5" value="2" id="q5_2">
+                        <label for="q5_2"><strong>C.</strong> (5)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q5" value="3" id="q5_3">
+                        <label for="q5_3"><strong>D.</strong> (6)</label>
+                    </div>
+                </div><div class="feedback show" id="fb5">
+            <div class="feedback wrong-feedback show">
+                <div class="answer">
+                    ❌ Sai!<br>
+                    <strong>Đáp án đúng:</strong> C. 5
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Thay (x=2) vào biểu thức: (3cdot 2 - 1 = 6 - 1 = 5). Vì đây là hàm đa thức, giới hạn bằng giá trị hàm số tại điểm đó.
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Với hàm đa thức, chỉ cần thay số trực tiếp.
+                </div>
+            </div>
+        </div></div><div class="question-card wrong">
+                <div class="question-text">
+                    <span class="badge badge-easy">⭐ Dễ</span>
+                    <strong>Câu 7:</strong> Tính (lim_{x 	o 1} (x^2 + 2x - 3))
+                </div>
+                <div class="options" data-qidx="6">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q6" value="0" id="q6_0">
+                        <label for="q6_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q6" value="1" id="q6_1">
+                        <label for="q6_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q6" value="2" id="q6_2">
+                        <label for="q6_2"><strong>C.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q6" value="3" id="q6_3">
+                        <label for="q6_3"><strong>D.</strong> (3)</label>
+                    </div>
+                </div><div class="feedback show" id="fb6">
+            <div class="feedback wrong-feedback show">
+                <div class="answer">
+                    ❌ Sai!<br>
+                    <strong>Đáp án đúng:</strong> A. 0
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> Thay (x=1): (1^2 + 2cdot 1 - 3 = 1 + 2 - 3 = 0).
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> Mẹo: Luôn thử thay trực tiếp trước khi dùng các kỹ thuật khác.
+                </div>
+            </div>
+        </div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-easy">⭐ Dễ</span>
+                    <strong>Câu 8:</strong> Tính (lim_{x 	o infty} rac{1}{x})
+                </div>
+                <div class="options" data-qidx="7">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q7" value="0" id="q7_0">
+                        <label for="q7_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q7" value="1" id="q7_1">
+                        <label for="q7_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q7" value="2" id="q7_2">
+                        <label for="q7_2"><strong>C.</strong> ((infty))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q7" value="3" id="q7_3">
+                        <label for="q7_3"><strong>D.</strong> (Không xác định)</label>
+                    </div>
+                </div><div class="feedback" id="fb7"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-easy">⭐ Dễ</span>
+                    <strong>Câu 9:</strong> Tính (lim_{x 	o 0} (x^2 + 3x))
+                </div>
+                <div class="options" data-qidx="8">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q8" value="0" id="q8_0">
+                        <label for="q8_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q8" value="1" id="q8_1">
+                        <label for="q8_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q8" value="2" id="q8_2">
+                        <label for="q8_2"><strong>C.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q8" value="3" id="q8_3">
+                        <label for="q8_3"><strong>D.</strong> (3)</label>
+                    </div>
+                </div><div class="feedback" id="fb8"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-easy">⭐ Dễ</span>
+                    <strong>Câu 10:</strong> Tính (lim_{x 	o 3} rac{x^2 - 9}{x - 3})
+                </div>
+                <div class="options" data-qidx="9">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q9" value="0" id="q9_0">
+                        <label for="q9_0"><strong>A.</strong> (3)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q9" value="1" id="q9_1">
+                        <label for="q9_1"><strong>B.</strong> (5)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q9" value="2" id="q9_2">
+                        <label for="q9_2"><strong>C.</strong> (6)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q9" value="3" id="q9_3">
+                        <label for="q9_3"><strong>D.</strong> (Không xác định)</label>
+                    </div>
+                </div><div class="feedback" id="fb9"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-medium">🌟🌟 Trung bình</span>
+                    <strong>Câu 11:</strong> Tính (lim_{x 	o 1} rac{x^3 - 1}{x - 1})
+                </div>
+                <div class="options" data-qidx="10">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q10" value="0" id="q10_0">
+                        <label for="q10_0"><strong>A.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q10" value="1" id="q10_1">
+                        <label for="q10_1"><strong>B.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q10" value="2" id="q10_2">
+                        <label for="q10_2"><strong>C.</strong> (3)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q10" value="3" id="q10_3">
+                        <label for="q10_3"><strong>D.</strong> (4)</label>
+                    </div>
+                </div><div class="feedback" id="fb10"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-medium">🌟🌟 Trung bình</span>
+                    <strong>Câu 12:</strong> Tính (lim_{x 	o infty} rac{2x^2 + 3x + 1}{x^2 + 5})
+                </div>
+                <div class="options" data-qidx="11">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q11" value="0" id="q11_0">
+                        <label for="q11_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q11" value="1" id="q11_1">
+                        <label for="q11_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q11" value="2" id="q11_2">
+                        <label for="q11_2"><strong>C.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q11" value="3" id="q11_3">
+                        <label for="q11_3"><strong>D.</strong> ((infty))</label>
+                    </div>
+                </div><div class="feedback" id="fb11"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-medium">🌟🌟 Trung bình</span>
+                    <strong>Câu 13:</strong> Tính (lim_{x 	o 0} rac{sin 2x}{x})
+                </div>
+                <div class="options" data-qidx="12">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q12" value="0" id="q12_0">
+                        <label for="q12_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q12" value="1" id="q12_1">
+                        <label for="q12_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q12" value="2" id="q12_2">
+                        <label for="q12_2"><strong>C.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q12" value="3" id="q12_3">
+                        <label for="q12_3"><strong>D.</strong> (Không tồn tại)</label>
+                    </div>
+                </div><div class="feedback" id="fb12"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-medium">🌟🌟 Trung bình</span>
+                    <strong>Câu 14:</strong> Tính (lim_{x 	o 0} rac{1 - cos x}{x^2})
+                </div>
+                <div class="options" data-qidx="13">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q13" value="0" id="q13_0">
+                        <label for="q13_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q13" value="1" id="q13_1">
+                        <label for="q13_1"><strong>B.</strong> ((rac{1}{2}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q13" value="2" id="q13_2">
+                        <label for="q13_2"><strong>C.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q13" value="3" id="q13_3">
+                        <label for="q13_3"><strong>D.</strong> (2)</label>
+                    </div>
+                </div><div class="feedback" id="fb13"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-medium">🌟🌟 Trung bình</span>
+                    <strong>Câu 15:</strong> Tính (lim_{x 	o infty} left(1 + rac{2}{x}
+ight)^x)
+                </div>
+                <div class="options" data-qidx="14">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q14" value="0" id="q14_0">
+                        <label for="q14_0"><strong>A.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q14" value="1" id="q14_1">
+                        <label for="q14_1"><strong>B.</strong> (2)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q14" value="2" id="q14_2">
+                        <label for="q14_2"><strong>C.</strong> ((e))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q14" value="3" id="q14_3">
+                        <label for="q14_3"><strong>D.</strong> ((e^2))</label>
+                    </div>
+                </div><div class="feedback" id="fb14"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-hard">🌟🌟🌟 Khó</span>
+                    <strong>Câu 16:</strong> Tính (lim_{x 	o 0} rac{sqrt{1+x} - 1}{x})
+                </div>
+                <div class="options" data-qidx="15">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q15" value="0" id="q15_0">
+                        <label for="q15_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q15" value="1" id="q15_1">
+                        <label for="q15_1"><strong>B.</strong> ((rac{1}{2}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q15" value="2" id="q15_2">
+                        <label for="q15_2"><strong>C.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q15" value="3" id="q15_3">
+                        <label for="q15_3"><strong>D.</strong> ((infty))</label>
+                    </div>
+                </div><div class="feedback" id="fb15"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-hard">🌟🌟🌟 Khó</span>
+                    <strong>Câu 17:</strong> Tính (lim_{x 	o 0} rac{	an x - sin x}{x^3})
+                </div>
+                <div class="options" data-qidx="16">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q16" value="0" id="q16_0">
+                        <label for="q16_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q16" value="1" id="q16_1">
+                        <label for="q16_1"><strong>B.</strong> ((rac{1}{2}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q16" value="2" id="q16_2">
+                        <label for="q16_2"><strong>C.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q16" value="3" id="q16_3">
+                        <label for="q16_3"><strong>D.</strong> ((infty))</label>
+                    </div>
+                </div><div class="feedback" id="fb16"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-hard">🌟🌟🌟 Khó</span>
+                    <strong>Câu 18:</strong> Tính (lim_{x 	o 0} rac{e^x - 1 - x}{x^2})
+                </div>
+                <div class="options" data-qidx="17">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q17" value="0" id="q17_0">
+                        <label for="q17_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q17" value="1" id="q17_1">
+                        <label for="q17_1"><strong>B.</strong> ((rac{1}{2}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q17" value="2" id="q17_2">
+                        <label for="q17_2"><strong>C.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q17" value="3" id="q17_3">
+                        <label for="q17_3"><strong>D.</strong> ((infty))</label>
+                    </div>
+                </div><div class="feedback" id="fb17"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-hard">🌟🌟🌟 Khó</span>
+                    <strong>Câu 19:</strong> Tính (lim_{x 	o 0^+} x ln x)
+                </div>
+                <div class="options" data-qidx="18">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q18" value="0" id="q18_0">
+                        <label for="q18_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q18" value="1" id="q18_1">
+                        <label for="q18_1"><strong>B.</strong> (1)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q18" value="2" id="q18_2">
+                        <label for="q18_2"><strong>C.</strong> ((-infty))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q18" value="3" id="q18_3">
+                        <label for="q18_3"><strong>D.</strong> (Không tồn tại)</label>
+                    </div>
+                </div><div class="feedback" id="fb18"></div></div><div class="question-card">
+                <div class="question-text">
+                    <span class="badge badge-hard">🌟🌟🌟 Khó</span>
+                    <strong>Câu 20:</strong> Tính (lim_{x 	o 0} rac{int_0^x sin(t^2) dt}{x^3})
+                </div>
+                <div class="options" data-qidx="19">
+            
+                    <div class="option" data-optidx="0">
+                        <input type="radio" name="q19" value="0" id="q19_0">
+                        <label for="q19_0"><strong>A.</strong> (0)</label>
+                    </div>
+                
+                    <div class="option" data-optidx="1">
+                        <input type="radio" name="q19" value="1" id="q19_1">
+                        <label for="q19_1"><strong>B.</strong> ((rac{1}{3}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="2">
+                        <input type="radio" name="q19" value="2" id="q19_2">
+                        <label for="q19_2"><strong>C.</strong> ((rac{1}{2}))</label>
+                    </div>
+                
+                    <div class="option" data-optidx="3">
+                        <input type="radio" name="q19" value="3" id="q19_3">
+                        <label for="q19_3"><strong>D.</strong> (1)</label>
+                    </div>
+                </div><div class="feedback" id="fb19"></div></div></div>
+    
+    <div class="footer">
+        📖 Phương pháp Sư phạm DUYMT – Kiến tạo chiều sâu nhận thức qua ẩn dụ đa tầng và harnessing AI<br>
+        Mỗi câu đều có giải thích chi tiết + mẹo làm nhanh
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // 20 CÂU HỎI TRẮC NGHIỆM VỀ GIỚI HẠN
+    // 5 lý thuyết + 15 bài tập (5 dễ, 5 trung bình, 5 khó)
+    // ============================================================
+    const questions = [
+        // ----- 5 CÂU LÝ THUYẾT -----
+        {
+            id: 1,
+            type: "theory",
+            level: "theory",
+            text: "Theo triết lý DUYMT, bản chất của giới hạn là gì?",
+            options: [
+                "Một giá trị đạt được chính xác khi \(x = a\)",
+                "Một quá trình tiến gần vô tận, không cần chạm đích",
+                "Một phép tính số học thông thường",
+                "Một công thức cần học thuộc lòng"
+            ],
+            correct: 1,
+            explanation: "Giới hạn mô tả hành vi tiệm cận: càng gần a, càng gần L, nhưng không bao giờ cần bằng a. Đó là điều công thức \( \lim_{x\to a} f(x)=L \) đang che giấu.",
+            tip: "Mẹo: Hãy nhớ ẩn dụ 'chân trời' - càng chạy càng gần nhưng không bao giờ chạm tới."
+        },
+        {
+            id: 2,
+            type: "theory",
+            level: "theory",
+            text: "Theo bài giảng, deconstruction (tái tạo kiến thức từ gốc) giới hạn xuất phát từ bài toán thực tế nào?",
+            options: [
+                "Giải phương trình bậc hai",
+                "Vận tốc tức thời và diện tích dưới đường cong",
+                "Đạo hàm của hàm số mũ",
+                "Tích phân từng phần"
+            ],
+            correct: 1,
+            explanation: "Deconstruction giới hạn bắt nguồn từ bài toán tìm vận tốc tức thời (\( \lim_{\Delta t\to 0} \)) và bài toán tính diện tích dưới đường cong (\( \lim_{n\to\infty} \)).",
+            tip: "Mẹo: Liên tưởng 'xe chạy' (vận tốc) và 'cắt lát mỏng' (diện tích) là thấy ngay nguồn gốc giới hạn."
+        },
+        {
+            id: 3,
+            type: "theory",
+            level: "theory",
+            text: "Thầy Duymt dùng ẩn dụ nào để giải thích giới hạn cho trẻ 5 tuổi?",
+            options: [
+                "Lãi suất ngân hàng",
+                "Chạy về phía chân trời",
+                "Đổ nước vào bình",
+                "Leo núi"
+            ],
+            correct: 1,
+            explanation: "Ẩn dụ 'chạy về phía chân trời' – càng chạy càng gần nhưng không bao giờ chạm tới – giúp hình dung bản chất tiệm cận của giới hạn.",
+            tip: "Mẹo: Chân trời là giới hạn, bước chân là biến số tiến dần."
+        },
+        {
+            id: 4,
+            type: "theory",
+            level: "theory",
+            text: "Theo phương pháp DUYMT, 'Harnessing AI' trong dạy giới hạn có nghĩa là gì?",
+            options: [
+                "Để AI tự do viết bài giảng",
+                "Dùng AI để giải bài tập thay học sinh",
+                "Ghì cương AI, định dạng đầu ra, giữ đúng triết lý 'tiệm cận'",
+                "Tắt AI và dạy theo cách truyền thống"
+            ],
+            correct: 2,
+            explanation: "Harnessing = ghì cương con ngựa AI, điều khiển nó đi đúng hướng sư phạm, không để nó 'ngáo' hay lạc lối.",
+            tip: "Mẹo: Nhớ hình ảnh 'AI như ngựa Xích Thố – phi nhanh nhưng phải biết ghì cương'."
+        },
+        {
+            id: 5,
+            type: "theory",
+            level: "theory",
+            text: "Câu thần chú cho cấu trúc giới hạn trong bài giảng là gì?",
+            options: [
+                "Đạo hàm xóa quá khứ, nguyên hàm thêm C",
+                "Càng gần a, càng gần L – Không cần a vẫn biết đường về đích",
+                "Tích phân là tổng của vô số phần tử vô cùng bé",
+                "Số e là giới hạn của (1+1/n)^n"
+            ],
+            correct: 1,
+            explanation: "Câu thần chú tóm gọn bản chất: quá trình tiến gần, không cần chạm đích vẫn hiểu được đích.",
+            tip: "Mẹo: Học thuộc câu này là nắm được linh hồn của giới hạn."
+        },
+        
+        // ----- 5 CÂU DỄ (bài tập) -----
+        {
+            id: 6,
+            type: "exercise",
+            level: "easy",
+            text: "Tính \(\lim_{x \to 2} (3x - 1)\)",
+            options: ["3", "4", "5", "6"],
+            correct: 2,
+            explanation: "Thay \(x=2\) vào biểu thức: \(3\cdot 2 - 1 = 6 - 1 = 5\). Vì đây là hàm đa thức, giới hạn bằng giá trị hàm số tại điểm đó.",
+            tip: "Mẹo: Với hàm đa thức, chỉ cần thay số trực tiếp."
+        },
+        {
+            id: 7,
+            type: "exercise",
+            level: "easy",
+            text: "Tính \(\lim_{x \to 1} (x^2 + 2x - 3)\)",
+            options: ["0", "1", "2", "3"],
+            correct: 0,
+            explanation: "Thay \(x=1\): \(1^2 + 2\cdot 1 - 3 = 1 + 2 - 3 = 0\).",
+            tip: "Mẹo: Luôn thử thay trực tiếp trước khi dùng các kỹ thuật khác."
+        },
+        {
+            id: 8,
+            type: "exercise",
+            level: "easy",
+            text: "Tính \(\lim_{x \to \infty} \frac{1}{x}\)",
+            options: ["0", "1", "\(\infty\)", "Không xác định"],
+            correct: 0,
+            explanation: "Khi \(x\) càng lớn, \(\frac{1}{x}\) càng gần 0. Đây là giới hạn cơ bản tại vô cực.",
+            tip: "Mẹo: \(\lim_{x\to\infty} \frac{1}{x^n} = 0\) với \(n>0\)."
+        },
+        {
+            id: 9,
+            type: "exercise",
+            level: "easy",
+            text: "Tính \(\lim_{x \to 0} (x^2 + 3x)\)",
+            options: ["0", "1", "2", "3"],
+            correct: 0,
+            explanation: "Thay \(x=0\): \(0^2 + 3\cdot 0 = 0\).",
+            tip: "Mẹo: Nếu thay trực tiếp được thì đó thường là đáp án."
+        },
+        {
+            id: 10,
+            type: "exercise",
+            level: "easy",
+            text: "Tính \(\lim_{x \to 3} \frac{x^2 - 9}{x - 3}\)",
+            options: ["3", "5", "6", "Không xác định"],
+            correct: 2,
+            explanation: "Phân tích: \(x^2-9 = (x-3)(x+3)\), rút gọn được \(x+3\), thay \(x=3\) được 6.",
+            tip: "Mẹo: Khi gặp dạng \(\frac{0}{0}\), hãy phân tích tử thành nhân tử để rút gọn."
+        },
+        
+        // ----- 5 CÂU TRUNG BÌNH -----
+        {
+            id: 11,
+            type: "exercise",
+            level: "medium",
+            text: "Tính \(\lim_{x \to 1} \frac{x^3 - 1}{x - 1}\)",
+            options: ["1", "2", "3", "4"],
+            correct: 2,
+            explanation: "\(x^3-1 = (x-1)(x^2+x+1)\), rút gọn được \(x^2+x+1\), thay \(x=1\) được 3.",
+            tip: "Mẹo: Nhớ hằng đẳng thức \(a^n - b^n = (a-b)(a^{n-1}+...+b^{n-1})\)."
+        },
+        {
+            id: 12,
+            type: "exercise",
+            level: "medium",
+            text: "Tính \(\lim_{x \to \infty} \frac{2x^2 + 3x + 1}{x^2 + 5}\)",
+            options: ["0", "1", "2", "\(\infty\)"],
+            correct: 2,
+            explanation: "Chia tử và mẫu cho \(x^2\): \(\frac{2 + 3/x + 1/x^2}{1 + 5/x^2} \to \frac{2}{1} = 2\).",
+            tip: "Mẹo: Với phân thức hữu tỉ, so sánh bậc cao nhất của tử và mẫu."
+        },
+        {
+            id: 13,
+            type: "exercise",
+            level: "medium",
+            text: "Tính \(\lim_{x \to 0} \frac{\sin 2x}{x}\)",
+            options: ["0", "1", "2", "Không tồn tại"],
+            correct: 2,
+            explanation: "\(\lim_{x\to 0} \frac{\sin 2x}{x} = 2 \cdot \lim_{x\to 0} \frac{\sin 2x}{2x} = 2 \cdot 1 = 2\).",
+            tip: "Mẹo: \(\lim_{u\to 0} \frac{\sin u}{u} = 1\). Nhân thêm hệ số phù hợp."
+        },
+        {
+            id: 14,
+            type: "exercise",
+            level: "medium",
+            text: "Tính \(\lim_{x \to 0} \frac{1 - \cos x}{x^2}\)",
+            options: ["0", "\(\frac{1}{2}\)", "1", "2"],
+            correct: 1,
+            explanation: "Sử dụng \(1-\cos x = 2\sin^2\frac{x}{2}\), ta có \(\lim_{x\to 0} \frac{2\sin^2(x/2)}{x^2} = \frac{1}{2}\) sau khi đặt \(u=x/2\).",
+            tip: "Mẹo: Công thức lượng giác cần nhớ: \(1-\cos x \sim \frac{x^2}{2}\) khi \(x\to 0\)."
+        },
+        {
+            id: 15,
+            type: "exercise",
+            level: "medium",
+            text: "Tính \(\lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^x\)",
+            options: ["1", "2", "\(e\)", "\(e^2\)"],
+            correct: 3,
+            explanation: "Đây là dạng giới hạn cơ bản: \(\lim_{x\to\infty} (1 + \frac{k}{x})^x = e^k\). Với \(k=2\), đáp án là \(e^2\).",
+            tip: "Mẹo: Nhớ công thức \(\lim_{n\to\infty} (1+\frac{a}{n})^n = e^a\)."
+        },
+        
+        // ----- 5 CÂU KHÓ -----
+        {
+            id: 16,
+            type: "exercise",
+            level: "hard",
+            text: "Tính \(\lim_{x \to 0} \frac{\sqrt{1+x} - 1}{x}\)",
+            options: ["0", "\(\frac{1}{2}\)", "1", "\(\infty\)"],
+            correct: 1,
+            explanation: "Nhân liên hợp: \(\frac{\sqrt{1+x}-1}{x} \cdot \frac{\sqrt{1+x}+1}{\sqrt{1+x}+1} = \frac{(1+x)-1}{x(\sqrt{1+x}+1)} = \frac{1}{\sqrt{1+x}+1} \to \frac{1}{2}\).",
+            tip: "Mẹo: Với căn thức, thử nhân liên hợp khi gặp dạng \(\frac{0}{0}\)."
+        },
+        {
+            id: 17,
+            type: "exercise",
+            level: "hard",
+            text: "Tính \(\lim_{x \to 0} \frac{\tan x - \sin x}{x^3}\)",
+            options: ["0", "\(\frac{1}{2}\)", "1", "\(\infty\)"],
+            correct: 1,
+            explanation: "\(\tan x - \sin x = \frac{\sin x}{\cos x} - \sin x = \sin x \cdot \frac{1-\cos x}{\cos x}\). Dùng \(\sin x \sim x\), \(1-\cos x \sim \frac{x^2}{2}\), \(\cos x \to 1\) → \(\frac{x \cdot x^2/2}{x^3} = \frac{1}{2}\).",
+            tip: "Mẹo: Khai triển Taylor: \(\tan x = x + x^3/3 + O(x^5)\), \(\sin x = x - x^3/6 + O(x^5)\), trừ đi được \(x^3/2\)."
+        },
+        {
+            id: 18,
+            type: "exercise",
+            level: "hard",
+            text: "Tính \(\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}\)",
+            options: ["0", "\(\frac{1}{2}\)", "1", "\(\infty\)"],
+            correct: 1,
+            explanation: "Khai triển Maclaurin: \(e^x = 1 + x + \frac{x^2}{2} + O(x^3)\). Trừ đi \(1+x\) còn \(\frac{x^2}{2} + O(x^3)\), chia \(x^2\) ra \(\frac{1}{2}\).",
+            tip: "Mẹo: Nhớ khai triển \(e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + ...\) để xử lý các dạng vô định."
+        },
+        {
+            id: 19,
+            type: "exercise",
+            level: "hard",
+            text: "Tính \(\lim_{x \to 0^+} x \ln x\)",
+            options: ["0", "1", "\(-\infty\)", "Không tồn tại"],
+            correct: 0,
+            explanation: "Đặt \(t = \ln x\), khi \(x\to 0^+\) thì \(t\to -\infty\), \(x = e^t\), giới hạn thành \(\lim_{t\to -\infty} t e^t = 0\) (hàm mũ giảm nhanh hơn logarit).",
+            tip: "Mẹo: Nhớ quy tắc: \(\lim_{x\to 0^+} x^\alpha \ln x = 0\) với \(\alpha>0\)."
+        },
+        {
+            id: 20,
+            type: "exercise",
+            level: "hard",
+            text: "Tính \(\lim_{x \to 0} \frac{\int_0^x \sin(t^2) dt}{x^3}\)",
+            options: ["0", "\(\frac{1}{3}\)", "\(\frac{1}{2}\)", "1"],
+            correct: 1,
+            explanation: "Sử dụng quy tắc L'Hôpital hoặc khai triển: \(\int_0^x \sin(t^2) dt = \int_0^x (t^2 - \frac{t^6}{6}+...) dt = \frac{x^3}{3} - \frac{x^7}{42}+...\), chia cho \(x^3\) được \(\frac{1}{3}\).",
+            tip: "Mẹo: Với tích phân có cận trên là x, có thể dùng L'Hôpital: đạo hàm tử số là \(\sin(x^2)\), mẫu số đạo hàm là \(3x^2\), rồi \(\lim_{x\to0} \frac{\sin(x^2)}{3x^2} = \frac{1}{3}\)."
+        }
+    ];
+
+    const totalQ = questions.length;
+    let userAnswers = new Array(totalQ).fill(null);
+    let answerStatus = new Array(totalQ).fill(false); // true = đã trả lời
+    
+    // Render toàn bộ câu hỏi
+    function renderQuestions() {
+        const container = document.getElementById('questionsArea');
+        container.innerHTML = '';
+        
+        questions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-card';
+            if (answerStatus[idx]) {
+                qDiv.classList.add(userAnswers[idx] === q.correct ? 'correct' : 'wrong');
+            }
+            
+            // Badge hiển thị mức độ
+            let badgeHtml = '';
+            if (q.type === 'theory') {
+                badgeHtml = '<span class="badge badge-theory">📖 Lý thuyết DUYMT</span>';
+            } else if (q.level === 'easy') {
+                badgeHtml = '<span class="badge badge-easy">⭐ Dễ</span>';
+            } else if (q.level === 'medium') {
+                badgeHtml = '<span class="badge badge-medium">🌟🌟 Trung bình</span>';
+            } else {
+                badgeHtml = '<span class="badge badge-hard">🌟🌟🌟 Khó</span>';
+            }
+            
+            // Nội dung câu hỏi (MathJax sẽ tự động render)
+            let questionHtml = `
+                <div class="question-text">
+                    ${badgeHtml}
+                    <strong>Câu ${idx+1}:</strong> ${q.text}
+                </div>
+                <div class="options" data-qidx="${idx}">
+            `;
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, optIdx) => {
+                const checkedAttr = (userAnswers[idx] === optIdx) ? 'checked' : '';
+                questionHtml += `
+                    <div class="option" data-optidx="${optIdx}">
+                        <input type="radio" name="q${idx}" value="${optIdx}" id="q${idx}_${optIdx}" ${checkedAttr}>
+                        <label for="q${idx}_${optIdx}"><strong>${letters[optIdx]}.</strong> \(${opt}\)</label>
+                    </div>
+                `;
+            });
+            
+            questionHtml += `</div><div class="feedback" id="fb${idx}"></div>`;
+            qDiv.innerHTML = questionHtml;
+            container.appendChild(qDiv);
+            
+            // Gắn sự kiện cho từng option
+            const optionsDiv = qDiv.querySelector('.options');
+            const radios = optionsDiv.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = parseInt(e.target.value);
+                    handleAnswer(idx, selectedVal);
+                });
+            });
+            
+            // Nếu đã trả lời rồi thì hiển thị feedback
+            if (answerStatus[idx]) {
+                showFeedback(idx);
+            }
+        });
+        
+        // Cập nhật điểm
+        updateScore();
+    }
+    
+    // Xử lý khi chọn đáp án
+    function handleAnswer(qidx, selected) {
+        if (answerStatus[qidx]) return; // đã trả lời rồi, không cho sửa (có thể bỏ nếu muốn)
+        
+        const q = questions[qidx];
+        userAnswers[qidx] = selected;
+        answerStatus[qidx] = true;
+        
+        // Cập nhật giao diện card
+        const cards = document.querySelectorAll('.question-card');
+        const card = cards[qidx];
+        card.classList.add(selected === q.correct ? 'correct' : 'wrong');
+        
+        // Hiển thị feedback
+        showFeedback(qidx);
+        
+        // Cập nhật điểm
+        updateScore();
+        
+        // Cuộn nhẹ đến feedback
+        const fb = document.getElementById(`fb${qidx}`);
+        if (fb) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    // Hiển thị feedback (đáp án + giải thích + mẹo)
+    function showFeedback(qidx) {
+        const q = questions[qidx];
+        const selected = userAnswers[qidx];
+        const isCorrect = (selected === q.correct);
+        const letters = ['A', 'B', 'C', 'D'];
+        
+        const fbDiv = document.getElementById(`fb${qidx}`);
+        if (!fbDiv) return;
+        
+        const correctAnswerText = `${letters[q.correct]}. ${q.options[q.correct]}`;
+        const selectedText = (selected !== null) ? `${letters[selected]}. ${q.options[selected]}` : 'Chưa chọn';
+        
+        fbDiv.innerHTML = `
+            <div class="feedback ${isCorrect ? 'correct-feedback' : 'wrong-feedback'} show">
+                <div class="answer">
+                    ${isCorrect ? '✅ Đúng!' : '❌ Sai!'}<br>
+                    <strong>Đáp án đúng:</strong> ${correctAnswerText}
+                </div>
+                <div class="explanation">
+                    <strong>📖 Giải thích:</strong> ${q.explanation}
+                </div>
+                <div class="tip">
+                    <strong>💡 Mẹo làm nhanh:</strong> ${q.tip}
+                </div>
+            </div>
+        `;
+        
+        fbDiv.classList.add('show');
+    }
+    
+    // Cập nhật điểm số
+    function updateScore() {
+        let score = 0;
+        for (let i = 0; i < totalQ; i++) {
+            if (answerStatus[i] && userAnswers[i] === questions[i].correct) {
+                score++;
+            }
+        }
+        document.getElementById('scoreValue').innerText = score;
+    }
+    
+    // Reset toàn bộ bài thi
+    function resetExam() {
+        userAnswers.fill(null);
+        answerStatus.fill(false);
+        renderQuestions();
+        // Cuộn lên đầu
+        document.querySelector('.questions-area').scrollTop = 0;
+    }
+    
+    // Tải file HTML về máy
+    function downloadHTML() {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'de_thi_gioi_han_duymt.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+    
+    // Khởi tạo
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        document.getElementById('resetBtn').addEventListener('click', resetExam);
+        document.getElementById('downloadBtn').addEventListener('click', downloadHTML);
+    });
+</script>
+
+</body></html>
